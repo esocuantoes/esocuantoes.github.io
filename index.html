@@ -157,7 +157,7 @@ footer{background:var(--azul);color:#dfe3ef;font-size:16px}footer a{color:#fff}
     <details><summary>Soy autónomo, ¿me sirve?</summary><div>
       Sí. Elige «Mi base de cotización media al mes» y pon la base por la que cotizas, no lo que facturas. No puedes usar la jubilación por despido.</div></details>
     <details><summary>Qué se hace con mis datos</summary><div>
-      Nada. La cuenta se hace en tu móvil u ordenador. No se envía ni se guarda.</div></details>
+      Nada. La cuenta se hace en tu móvil u ordenador. Tus años, tu edad y tus bases no se envían ni se guardan. Solo contamos las visitas a la página con GoatCounter, sin cookies: cuántas hay, de dónde llegan, el país y el tipo de aparato y navegador.</div></details>
   </div>
 </div></section>
 </main>
@@ -280,5 +280,10 @@ const ver = new IntersectionObserver(([e]) => { $('fija').hidden = e.isIntersect
 ver.observe($('res'));
 }
 </script>
+<script>
+/* Visitas: las que llegan con ?v=013 se apuntan como «largo-013»; las demás, como «otras». Nunca se envían los datos del formulario. */
+window.goatcounter = {path: () => { const v = /[?&]v=(\d{3})(?:&|$)/.exec(location.search); return v ? 'largo-' + v[1] : 'otras'; }};
+</script>
+<script data-goatcounter="https://esocuantoes.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
